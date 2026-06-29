@@ -52,6 +52,8 @@ namespace UniCli.Server.Editor.Tests
             public NestedConfig[] configs;
         }
 
+        // These fixtures intentionally exercise recursive metadata extraction.
+#pragma warning disable UAC1005, UAC1007
         [Serializable]
         private class RecursiveRequest
         {
@@ -69,6 +71,7 @@ namespace UniCli.Server.Editor.Tests
         {
             public MutualRecursiveA parent;
         }
+#pragma warning restore UAC1005, UAC1007
 
         [Serializable]
         private class AlphaContainer
