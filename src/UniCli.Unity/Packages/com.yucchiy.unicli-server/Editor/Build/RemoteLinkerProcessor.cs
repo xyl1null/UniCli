@@ -16,7 +16,9 @@ namespace UniCli.Server.Editor.Build
             if (!IsRemoteAssemblyIncluded(report))
                 return null;
 
+#pragma warning disable 0618, 0619
             var path = Path.Combine(data.inputDirectory, "UniCli.Remote.link.xml");
+#pragma warning restore 0618, 0619
             File.WriteAllText(path, "<linker>\n  <assembly fullname=\"UniCli.Remote\" preserve=\"all\" />\n</linker>\n");
             return path;
         }
@@ -32,7 +34,8 @@ namespace UniCli.Server.Editor.Build
                 return false;
 
             var targetGroup = BuildPipeline.GetBuildTargetGroup(report.summary.platform);
-            var defines = PlayerSettings.GetScriptingDefineSymbolsForGroup(targetGroup);
+            var namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(targetGroup);
+            var defines = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
             return Array.IndexOf(defines.Split(';'), "UNICLI_REMOTE") >= 0;
         }
     }

@@ -211,11 +211,13 @@ public static class {className}
         {
             var tcs = new TaskCompletionSource<CompilerMessage[]>();
 
+#pragma warning disable 0618, 0619
             var builder = new AssemblyBuilder(dllPath, sourcePath)
             {
                 referencesOptions = ReferencesOptions.UseEngineModules,
                 additionalReferences = GetAdditionalReferences()
             };
+#pragma warning restore 0618, 0619
 
             builder.buildFinished += (path, messages) => { tcs.SetResult(messages); };
 

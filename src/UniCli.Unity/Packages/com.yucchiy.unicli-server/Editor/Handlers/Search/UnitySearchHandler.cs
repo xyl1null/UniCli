@@ -21,7 +21,9 @@ namespace UniCli.Server.Editor.Handlers.Search
             var providers = string.IsNullOrEmpty(request.provider) ? null : new[] { request.provider };
 
             using var context = SearchService.CreateContext(providers, request.query, flags);
+#pragma warning disable 0618, 0619
             var searchItems = SearchService.GetItems(context);
+#pragma warning restore 0618, 0619
 
             var results = new List<SearchResultItem>();
             var maxResults = request.maxResults > 0 ? request.maxResults : 50;

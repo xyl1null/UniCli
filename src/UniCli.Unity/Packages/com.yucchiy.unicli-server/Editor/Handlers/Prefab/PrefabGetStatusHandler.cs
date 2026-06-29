@@ -43,7 +43,6 @@ namespace UniCli.Server.Editor.Handlers
             var statusString = status switch
             {
                 PrefabInstanceStatus.Connected => "Connected",
-                PrefabInstanceStatus.Disconnected => "Disconnected",
                 PrefabInstanceStatus.MissingAsset => "MissingAsset",
                 _ => "NotAPrefab"
             };

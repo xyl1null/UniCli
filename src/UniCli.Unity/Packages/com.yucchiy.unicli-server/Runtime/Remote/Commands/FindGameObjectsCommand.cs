@@ -16,7 +16,7 @@ namespace UniCli.Remote.Commands
                 throw new ArgumentException("'name' is required");
 
             var results = new List<GameObjectInfo>();
-            var allObjects = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var allObjects = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include);
 
             foreach (var go in allObjects)
             {

@@ -30,7 +30,7 @@ namespace UniCli.Remote.Commands
                 gcCollectionCount0 = GC.CollectionCount(0),
                 gcCollectionCount1 = GC.CollectionCount(1),
                 gcCollectionCount2 = GC.CollectionCount(2),
-                gameObjectCount = UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None).Length,
+                gameObjectCount = UnityEngine.Object.FindObjectsByType<GameObject>().Length,
                 loadedSceneCount = SceneManager.sceneCount,
                 screenOrientation = Screen.orientation.ToString(),
                 currentResolutionWidth = resolution.width,
