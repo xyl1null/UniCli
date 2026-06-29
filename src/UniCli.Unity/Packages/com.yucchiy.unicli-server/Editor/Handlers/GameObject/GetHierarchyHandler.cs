@@ -118,7 +118,7 @@ namespace UniCli.Server.Editor.Handlers
 
             var node = new HierarchyNode
             {
-                instanceId = go.GetInstanceID(),
+                instanceId = EntityIdCompat.ToInstanceId(go),
                 name = go.name,
                 depth = depth,
                 isActive = go.activeSelf,

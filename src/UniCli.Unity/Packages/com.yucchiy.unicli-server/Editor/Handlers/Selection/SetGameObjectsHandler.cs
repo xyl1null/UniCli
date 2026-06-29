@@ -55,7 +55,7 @@ namespace UniCli.Server.Editor.Handlers
                     objects.Add(go);
                     selected.Add(new SelectedGameObjectInfo
                     {
-                        instanceId = go.GetInstanceID(),
+                        instanceId = EntityIdCompat.ToInstanceId(go),
                         name = go.name,
                         path = GameObjectResolver.BuildPath(go.transform)
                     });
