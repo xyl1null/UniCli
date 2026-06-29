@@ -23,18 +23,27 @@ namespace UniCli.Server.Editor.Handlers
             if (EditorUtility.scriptCompilationFailed)
                 throw new CommandFailedException("Script compilation errors detected - fix them before entering play mode", Unit.Value);
             EditorApplication.EnterPlaymode();
+            _guard.BlockNewCommands("Unity is entering Play Mode", System.TimeSpan.FromSeconds(20));
             return new ValueTask<Unit>(Unit.Value);
         }
     }
 
     public sealed class PlayModeExitHandler : CommandHandler<Unit, Unit>
     {
+        private readonly EditorStateGuard _guard;
+
+        public PlayModeExitHandler(EditorStateGuard guard)
+        {
+            _guard = guard;
+        }
+
         public override string CommandName => "PlayMode.Exit";
         public override string Description => "Exit play mode in Unity Editor";
 
         protected override ValueTask<Unit> ExecuteAsync(Unit request, CancellationToken cancellationToken)
         {
             EditorApplication.ExitPlaymode();
+            _guard.BlockNewCommands("Unity is exiting Play Mode", System.TimeSpan.FromSeconds(20));
             return new ValueTask<Unit>(Unit.Value);
         }
     }

@@ -107,6 +107,10 @@ namespace UniCli.Server.Editor.Handlers
             if (errors.Count > 0)
                 throw new CommandFailedException($"Compilation failed with {errors.Count} error(s)", response);
 
+            _guard.BlockNewCommands(
+                "Unity is finishing script compilation and may reload assemblies",
+                TimeSpan.FromSeconds(10));
+
             return response;
         }
     }

@@ -20,6 +20,7 @@ namespace UniCli.Server.Editor
         private readonly CancellationTokenSource _cts;
         private readonly Action<string> _logger;
         private readonly Action<string> _errorLogger;
+        private readonly Func<string?> _commandBlockReasonProvider;
         private readonly Task _serverLoop;
         private Task? _currentCommand;
         private CancellationTokenSource? _currentCommandCts;
@@ -35,12 +36,14 @@ namespace UniCli.Server.Editor
             string pipeName,
             CommandDispatcher dispatcher,
             Action<string> logger,
-            Action<string> errorLogger)
+            Action<string> errorLogger,
+            Func<string?> commandBlockReasonProvider)
         {
             _pipeName = pipeName ?? throw new ArgumentNullException(nameof(pipeName));
             _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
             _errorLogger = errorLogger ?? throw new ArgumentNullException(nameof(errorLogger));
+            _commandBlockReasonProvider = commandBlockReasonProvider ?? throw new ArgumentNullException(nameof(commandBlockReasonProvider));
 
             _commandQueue = new ConcurrentQueue<(CommandRequest, CancellationToken, Action<CommandResponse>)>();
             _cts = new CancellationTokenSource();
@@ -161,6 +164,18 @@ namespace UniCli.Server.Editor
                 {
                     success = false,
                     message = $"Server is busy executing '{busyCommand}'. Please retry after the current command completes.",
+                    data = ""
+                });
+                return;
+            }
+
+            var blockReason = _commandBlockReasonProvider();
+            if (!string.IsNullOrEmpty(blockReason))
+            {
+                callback(new CommandResponse
+                {
+                    success = false,
+                    message = $"Editor is busy: {blockReason}. Please retry after Unity finishes the transition.",
                     data = ""
                 });
                 return;
