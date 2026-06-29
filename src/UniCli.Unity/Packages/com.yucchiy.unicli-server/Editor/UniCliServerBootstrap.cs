@@ -46,6 +46,9 @@ namespace UniCli.Server.Editor
 
         static UniCliServerBootstrap()
         {
+            if (Application.isBatchMode)
+                return;
+
             EnsurePidFile();
 
             EditorApplication.update -= Initialize;
@@ -75,6 +78,9 @@ namespace UniCli.Server.Editor
         public static void StartServer()
         {
             EditorApplication.update -= StartServer;
+
+            if (Application.isBatchMode)
+                return;
 
             if (_server != null)
                 return;
