@@ -72,7 +72,7 @@ namespace UniCli.Server.Editor.Handlers
             {
                 isPlaying = EditorApplication.isPlaying,
                 isPaused = EditorApplication.isPaused,
-                willChangePlaymode = EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isPlaying,
+                willChangePlaymode = EditorApplication.isPlayingOrWillChangePlaymode,
                 isCompiling = EditorApplication.isCompiling,
                 isUpdating = EditorApplication.isUpdating,
                 hasDirtyScenes = dirtyScenes.Count > 0,
