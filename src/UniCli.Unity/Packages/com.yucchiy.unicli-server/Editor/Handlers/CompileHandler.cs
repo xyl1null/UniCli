@@ -109,7 +109,7 @@ namespace UniCli.Server.Editor.Handlers
 
             _guard.BlockNewCommands(
                 "Unity is finishing script compilation and may reload assemblies",
-                TimeSpan.FromSeconds(10));
+                TimeSpan.FromSeconds(1));
 
             return response;
         }

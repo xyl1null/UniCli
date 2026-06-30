@@ -230,7 +230,7 @@ namespace UniCli.Server.Editor
 
         private static void OnCompilationFinished(object _)
         {
-            BlockNewCommands("Unity is finishing script compilation and may reload assemblies", TimeSpan.FromSeconds(10));
+            BlockNewCommands("Unity is finishing script compilation and may reload assemblies", TimeSpan.FromSeconds(1));
         }
 
         private static void OnPlayModeStateChanged(PlayModeStateChange state)

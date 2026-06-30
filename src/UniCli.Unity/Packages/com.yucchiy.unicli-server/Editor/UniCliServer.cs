@@ -27,6 +27,14 @@ namespace UniCli.Server.Editor
 
         private readonly object _pipeServerLock = new();
         private PipeServer? _currentPipeServer;
+        private static readonly string[] CommandsAllowedDuringEditorTransition =
+        {
+            "Commands.List",
+            "Console.GetLog",
+            "Editor.Status",
+            "PlayMode.Status",
+            "Screenshot.Capture"
+        };
 
         public string? CurrentCommandName { get; private set; }
         public DateTime? CurrentCommandStartTime { get; private set; }
@@ -170,7 +178,7 @@ namespace UniCli.Server.Editor
             }
 
             var blockReason = _commandBlockReasonProvider();
-            if (!string.IsNullOrEmpty(blockReason))
+            if (!string.IsNullOrEmpty(blockReason) && !IsAllowedDuringEditorTransition(request.command))
             {
                 callback(new CommandResponse
                 {
@@ -182,6 +190,15 @@ namespace UniCli.Server.Editor
             }
 
             _commandQueue.Enqueue((request, cancellationToken, callback));
+        }
+
+        private static bool IsAllowedDuringEditorTransition(string? command)
+        {
+            if (string.IsNullOrEmpty(command))
+                return false;
+
+            return CommandsAllowedDuringEditorTransition.Any(
+                allowed => string.Equals(allowed, command, StringComparison.OrdinalIgnoreCase));
         }
 
         private async Task ProcessCommandAsync(CommandRequest request, CancellationToken cancellationToken, Action<CommandResponse> callback)
