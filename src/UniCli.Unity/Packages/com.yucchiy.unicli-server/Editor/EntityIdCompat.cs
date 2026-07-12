@@ -27,14 +27,13 @@ namespace UniCli.Server.Editor
         /// <summary>
         /// Resolves an object from a legacy int instance id. Mirrors Unity's own (now obsolete)
         /// <c>EditorUtility.InstanceIDToObject(int)</c>, which forwards to
-        /// <c>EntityIdToObject((EntityId)id)</c>. The int-&gt;EntityId implicit conversion is only
-        /// an obsolete warning (CS0618), so it can be suppressed.
+        /// <c>EntityIdToObject(EntityId.FromULong((uint)id))</c>. Zero-extending the legacy
+        /// 32-bit value preserves its raw bits without using Unity's obsolete int conversion.
         /// </summary>
         public static UnityEngine.Object FromInstanceId(int instanceId)
         {
-#pragma warning disable 0618
-            return EditorUtility.EntityIdToObject((UnityEngine.EntityId)instanceId);
-#pragma warning restore 0618
+            return EditorUtility.EntityIdToObject(
+                UnityEngine.EntityId.FromULong(unchecked((uint)instanceId)));
         }
     }
 }
